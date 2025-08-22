@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title>My Web Page</title>
+    <meta name="description" content="Welcome to my personal website!">
+</head>
+<body>
+
+    <script src="script.js"></script>
+    <header>
+        <h1>My Web Page</h1>
+        <nav aria-label="Main navigation">
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#about" tabindex="0">About</a></li>
+                <li><a href="#skills" tabindex="0">Skills</a></li>
+                <li><a href="#projects-heading" tabindex="0">Projects</a></li>
+                <li><a href="#travels" tabindex="0">Travels</a></li>
+                <li><a href="#contact-heading" tabindex="0">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="about-me">
+        <h2 id="about">About Me</h2>
+        <p>I am on a journey back into a developer role.</p>
+        
+        <ul>
+            <li>Many years ago, I was hired as a developer on Visual Basic 6.0 by a small company.</li>
+            <li>I switched to Technical Support and now I'm back again to R&D.</li>
+            <li>I enjoy diving into SQL Server databases to extract data and troubleshoot issues.</li>
+            <li>I'm skilled at tracking down obscure defects.</li>
+            <li>In my free time, I enjoy reading, and I also love to travel.</li>
+        </ul>
+        <h2 id="skills">Skills</h2>
+        <ul>
+            <li>Database management and SQL</li>
+            <li>Azure logs and Kusto Queries</li>
+            <li>Problem-solving and debugging</li>
+            <li>Collaboration and communication</li>
+        </ul>
+
+        
+    </section>
+    <section id="projects">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="project-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="web">Web</button>
+            <button class="filter-btn" data-category="mobile">Mobile</button>
+            <button class="filter-btn" data-category="data">Data</button>
+        </div>
+        <div class="projects-container">
+            <article data-category="web">
+                <h3>Project One</h3>
+                <figure>
+                    <img src="IMG_3083.PNG" alt="Screenshot of Project One - a stark mountain range" class="project-image" onclick="openLightbox('IMG_3083.PNG', 'Project One - Web Development Project')" />
+                    <figcaption>Web Development Project</figcaption>
+                </figure>
+                <p>This is a web development project using HTML, CSS, and JavaScript. Features responsive design and modern UI components.</p>
+            </article>
+        <article data-category="mobile">
+            <h3>Project Two</h3>
+            <figure>
+                <img src="IMG_3783.jpg" alt="Screenshot of Project Two - a snowy mountain over a lake" class="project-image" onclick="openLightbox('IMG_3783.jpg', 'Project Two - Mobile App Project')" />
+                <figcaption>Mobile App Project</figcaption>
+            </figure>
+            <p>This is a mobile application project built with React Native. Cross-platform compatibility and smooth user experience.</p>
+        </article>
+        <article data-category="data">
+            <h3>Project Three</h3>
+            <figure>
+                <img src="IMG_3784.jpg" alt="Screenshot of Project Three - a mountain with clouds over a verdant valley" class="project-image" onclick="openLightbox('IMG_3784.jpg', 'Project Three - Data Analysis Project')" />
+                <figcaption>Data Analysis Project</figcaption>
+            </figure>
+            <p>This is a data analysis project using Python and SQL. Features data visualization and statistical analysis capabilities.</p>
+        </article>
+        </div>
+    </section>
+    <section id="my-travels">
+        <h2 id="travels">My Travels</h2>
+        <section id="iceland">
+            <h3>Iceland</h3>
+            <p>Experiencing the stunning landscapes, waterfalls, and Northern Lights in Iceland.</p>
+        </section>
+        <section id="mexico">
+            <h3>Mexico</h3>
+            <p>Exploring ancient ruins, beautiful beaches, and vibrant culture in Mexico.</p>
+        </section>
+        <section id="chicago">
+            <h3>Chicago</h3>
+            <p>Enjoying the architecture, food, and music scene in Chicago.</p>
+        </section>
+        
+    </section>
+<section id="contact">
+            <h2 id="contact-heading">Contact</h2>
+            <form id="contact-form" name="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <span class="error-message" id="message-error"></span>
+                </div>
+                <button type="submit" tabindex="0">Send</button>
+                <div id="form-success" class="success-message"></div>
+            </form>
+        </section>
+    <footer>
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close">&times;</span>
+            <img id="lightbox-image" src="" alt="Project Image">
+            <div class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Form Submission Popup -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-modal">
+            <h3>✓ Form Submitted</h3>
+            <p>Thank you for your message! I'll get back to you soon.</p>
+            <button class="popup-close-btn" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+</body>
+</html>
